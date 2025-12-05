@@ -18,7 +18,6 @@ public class Transaction {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String txId;
-
     private Double amount;
     private Double txFee;
     private String sender;
@@ -35,4 +34,7 @@ public class Transaction {
     @ManyToOne
     @JoinColumn(name = "owner_id")
     private User owner;
+    @ManyToOne
+    @JoinColumn(name = "account_id")
+    private Account account;
 }

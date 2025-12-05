@@ -2,9 +2,11 @@ package iocode.web.app.DIVABANK.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Builder
@@ -16,19 +18,25 @@ public class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private Long accountId;
+    private String accountId;
 
-    private Double balance;
+    private double balance;
     private String accountName;
-    private String accountNumber;
+    private long accountNumber;
     private String currency;
     private String code;
     private String label;
-    private Character symbol;
+    private char symbol;
 
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+    @CreationTimestamp
     private LocalDateTime createdAt;
-    private String status;
-    private String type;
+
+    @OneToOne
+    @JoinColumn(name = "owner_id")
+    private User owner;
+
+    @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Transaction> transactions;
 }
