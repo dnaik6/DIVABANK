@@ -22,6 +22,7 @@ public class Account {
 
     private double balance;
     private String accountName;
+    @Column(unique = true, nullable = false)
     private long accountNumber;
     private String currency;
     private String code;
@@ -33,7 +34,7 @@ public class Account {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "owner_id")
     private User owner;
 
